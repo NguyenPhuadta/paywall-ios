@@ -4,7 +4,7 @@ Mẫu đối chiếu là [frame 25933:3612 trong Figma](https://www.figma.com/de
 
 ## Bố cục SwiftUI
 
-- Khung 342 × 96 pt, bo 24 pt. Nền chuyển ngang từ #3F0000 sang #730000.
+- Trên DUO gập, khung 342 × 96 pt. Trên iPhone, chiều rộng bằng chiều rộng màn trừ 32 pt, chiều cao 96 pt, bo 24 pt. Nền chuyển ngang từ #3F0000 sang #730000.
 - Import assets/ChristmasGift.imageset vào Assets.xcassets. Đặt Image("ChristmasGift") ở kích thước 230 × 96 pt, căn trailing trong khung. Clip theo góc bo của banner. Ảnh đã có quà, ánh sáng và tuyết.
 - Đặt viền trong 2 pt màu #FEEAAB, mờ dần sang phải theo mẫu HTML.
 - Cột chữ bắt đầu tại x = 16, y = 12. Tag 57 × 25 pt. Từ đáy tag đến khung tiêu đề là 10 pt. Xếp dòng giá ngay dưới khung tiêu đề.
@@ -42,3 +42,5 @@ Figma 25976:4043. Trên iPhone rộng 393 pt, banner ở (16, 191), rộng 361 p
 ### Bộ chọn màn demo
 
 Chín kích thước iPhone: 440 × 956, 420 × 912, 430 × 932, 402 × 874, 393 × 852, 390 × 844, 414 × 896, 375 × 812, 375 × 667. DUO chỉ có màn ngoài gập hoàn toàn 466 × 678 pt.
+
+Mở review.html để chọn màn. Tab Dev giữ thiết bị đang xem và hiển thị thông số cùng tài nguyên bàn giao.
