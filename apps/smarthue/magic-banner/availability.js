@@ -12,4 +12,5 @@ const previewDevices = new Map([
   ['1180x820', ['ipad']],
 ]);
 const device = new URLSearchParams(location.search).get('device') ?? 'iphone';
-document.querySelector('.banner').hidden = !showsSmartHueBanner(...(previewDevices.get(device) ?? []));
+const banner = document.querySelector('.banner');
+if (banner) banner.hidden = !showsSmartHueBanner(...(previewDevices.get(device) ?? []));

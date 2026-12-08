@@ -26,3 +26,7 @@ Bản bàn giao dùng tracking 0, viền 2 pt và chiều cao dòng nguyên. Fig
 ## Thiết bị hiển thị
 
 Hiện trên iPhone thường và trên màn ngoài của iPhone DUO khi gập hoàn toàn. Ẩn trên DUO mở, DUO gập một phần và iPad. Dev lấy trạng thái thiết bị từ host app. HTML dùng tham số device để mô phỏng trạng thái, mặc định là iPhone thường.
+
+## Demo trong Home
+
+Vị trí đề xuất nằm dưới bộ lọc phòng 16 pt, trước nhóm All lights control. Căn giữa banner 342 × 96 pt theo chiều ngang của màn. Khi không đủ điều kiện, bỏ toàn bộ slot và khoảng cách của nó khỏi layout. Mở review.html để so các thiết bị.
