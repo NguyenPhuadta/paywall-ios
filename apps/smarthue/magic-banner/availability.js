@@ -14,3 +14,6 @@ const previewDevices = new Map([
 const device = new URLSearchParams(location.search).get('device') ?? 'iphone';
 const banner = document.querySelector('.banner');
 if (banner) banner.hidden = !showsSmartHueBanner(...(previewDevices.get(device) ?? []));
+
+if (banner && device !== 'iphone' && device !== '466x678' && previewDevices.get(device)?.[0] === 'iphone') banner.style.width = '100%';
+if (banner && device === 'iphone' && location.search) banner.style.width = '100%';

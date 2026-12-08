@@ -1,0 +1,17 @@
+.phone-tools,.status-icons,.extra-card{display:none}
+#screen.iphone{background:#030202;border-radius:0;box-shadow:none;overflow-y:auto;scrollbar-width:none}
+.iphone .bar{height:62px;padding:21px 28px 19px 50px;align-items:center;font-size:17px}
+.iphone .bar>span:nth-child(2),.iphone .indicator,.iphone .home h3,.iphone .row>*,.iphone .light>*{display:none}
+.iphone .status-icons,.iphone .phone-tools,.iphone .phone-tools span{display:flex;align-items:center}
+.status-icons{gap:7px}.iphone .phone-tools{justify-content:flex-end;gap:10px;padding:12px 16px}
+.phone-tools span{justify-content:space-around;width:96px;height:44px;border-radius:24px;background:linear-gradient(#090909,#101010);border:1px solid #373737;font-size:25px}
+.phone-tools small{font-size:15px}.phone-tools span:last-child{width:44px}
+.iphone .home{padding:0 16px;display:flex;flex-direction:column;gap:16px}
+.iphone .home h2{margin:0 0 4px;font-size:34px;line-height:41px;order:0}
+.iphone iframe{order:1;width:100%;margin:0;border-radius:24px;flex:none}
+.iphone .rooms{order:2;height:35px;gap:12px;color:#f2f2f7}
+.iphone .rooms button{height:35px;font:400 17px/22px -apple-system,BlinkMacSystemFont,sans-serif;background:none;color:inherit;border:0;border-radius:24px;padding:0 4px}
+.iphone .rooms button[aria-pressed=true]{background:#292828;font-weight:600;padding:0 12px}
+.iphone .row{order:3;height:216px;border-radius:28px;border:1px solid #302e2e;background:#1e1c1c}
+.iphone .grid{order:4;gap:16px 12px}
+#screen.iphone .light{display:block;height:229px;background:#272628;border-radius:20px}
