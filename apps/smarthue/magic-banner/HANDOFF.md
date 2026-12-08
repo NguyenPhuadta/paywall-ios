@@ -30,3 +30,7 @@ Hiện trên iPhone thường và trên màn ngoài của iPhone DUO khi gập h
 ## Demo trong Home
 
 Vị trí đề xuất nằm dưới bộ lọc phòng 16 pt, trước nhóm All lights control. Căn giữa banner 342 × 96 pt theo chiều ngang của màn. Khi không đủ điều kiện, bỏ toàn bộ slot và khoảng cách của nó khỏi layout. Mở review.html để so các thiết bị.
+
+### DUO gập · Home/Main
+
+Theo Figma 25919:4994, màn ngoài 466 × 678 pt có cột nội dung 382 pt và thanh bên phải 84 pt. Banner bắt đầu tại (20, 145), kích thước 342 × 96 pt. Bộ lọc ở y = 89, cao 44 pt. Khoảng cách từ bộ lọc tới banner và từ banner tới panel đều là 12 pt. Panel cao 200 pt. Hai thẻ dưới panel bắt đầu tại y = 469. Mở review.html?device=466x678 để xem.

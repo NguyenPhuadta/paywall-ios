@@ -1,0 +1,14 @@
+#screen.folded { background:#0c0c0c; border-radius:0; box-shadow:none; }
+.folded::before { content:""; position:absolute; inset:0 0 0 auto; width:84px; background:#252525; }
+.folded::after { content:""; position:absolute; right:30px; top:29px; width:37px; height:37px; border-radius:50%; background:#0a0a0a; }
+.folded .bar,.folded .indicator,.folded .home h3,.folded .row > *,.folded .light > * { display:none; }
+.folded .home { width:382px; padding:24px 20px 0; }
+.folded .home h2 { margin:0 0 24px; font-size:34px; line-height:41px; }
+.folded .rooms { gap:0; height:44px; }
+.folded .rooms button { border:0; padding:0 12px; height:44px; background:transparent; color:#c7c7cc; border-radius:24px; font:400 15px/20px -apple-system,BlinkMacSystemFont,sans-serif; }
+.folded .rooms button[aria-pressed="true"] { background:#303030; color:white; font-weight:600; }
+.folded iframe { margin:12px 0; }
+.folded .row { height:200px; border-radius:28px; background:#242424; }
+.folded .grid { gap:12px; margin-top:16px; }
+.folded .light { height:226px; border-radius:28px; background:rgb(120 120 128 / 32%); }
+.folded .light:last-child { border:1px solid rgb(255 255 255 / 8%); }
