@@ -38,3 +38,7 @@ Theo Figma 25919:4994, màn ngoài 466 × 678 pt có cột nội dung 382 pt và
 ### iPhone · Home
 
 Figma 25976:4043. Trên iPhone rộng 393 pt, banner ở (16, 191), rộng 361 pt, cao 96 pt. Với các chiều rộng khác giữ lề ngang 16 pt. Bộ lọc nằm dưới banner 16 pt; panel ở y = 354, cao 216 pt. Cuộn để xem hàng thẻ thứ hai.
+
+### Bộ chọn màn demo
+
+Chín kích thước iPhone: 440 × 956, 420 × 912, 430 × 932, 402 × 874, 393 × 852, 390 × 844, 414 × 896, 375 × 812, 375 × 667. DUO chỉ có màn ngoài gập hoàn toàn 466 × 678 pt.
