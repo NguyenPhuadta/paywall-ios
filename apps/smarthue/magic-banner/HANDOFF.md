@@ -1,0 +1,28 @@
+# SmartHue · Unwrap Your Magic
+
+Mẫu đối chiếu là [frame 25933:3612 trong Figma](https://www.figma.com/design/mklhEcafiTfj9FoGIUhA0M/?node-id=25933-3612). Mở index.html để xem bản HTML và preview.png để xem ảnh Chrome ở 342 × 96 px.
+
+## Bố cục SwiftUI
+
+- Khung 342 × 96 pt, bo 24 pt. Nền chuyển ngang từ #3F0000 sang #730000.
+- Import assets/ChristmasGift.imageset vào Assets.xcassets. Đặt Image("ChristmasGift") ở kích thước 230 × 96 pt, căn trailing trong khung. Clip theo góc bo của banner. Ảnh đã có quà, ánh sáng và tuyết.
+- Đặt viền trong 2 pt màu #FEEAAB, mờ dần sang phải theo mẫu HTML.
+- Cột chữ bắt đầu tại x = 16, y = 12. Tag 57 × 25 pt. Từ đáy tag đến khung tiêu đề là 10 pt. Xếp dòng giá ngay dưới khung tiêu đề.
+
+## Chữ
+
+| Nội dung | Font SF Pro | Chiều cao dòng |
+| --- | --- | --- |
+| PRO | 12 pt, wght 760, wdth 132 | 17 pt |
+| Unwrap Your Magic | 14 pt, Bold | 20 pt |
+| With 1tr/month. Auto-Renewal | 12 pt, Regular | 17 pt |
+
+Giữ dòng giá trên một dòng, màu #EBEBF5 với opacity 60%. Trong bản HTML, nét chữ PRO dịch xuống 1 px để căn giữa tag. Khi dựng native, đối chiếu nét chữ với preview.png ở cùng kích thước.
+
+## Quy ước làm tròn
+
+Bản bàn giao dùng tracking 0, viền 2 pt và chiều cao dòng nguyên. Figma dùng tracking −0,4 px, viền 1,5 px và line height 140%. Vì vậy độ dài chữ và độ phủ viền có sai khác nhỏ. Screenshot tham chiếu triển khai được chụp bằng Chrome trên macOS.
+
+## Thiết bị hiển thị
+
+Hiện trên iPhone thường và trên màn ngoài của iPhone DUO khi gập hoàn toàn. Ẩn trên DUO mở, DUO gập một phần và iPad. Dev lấy trạng thái thiết bị từ host app. HTML dùng tham số device để mô phỏng trạng thái, mặc định là iPhone thường.

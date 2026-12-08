@@ -1,0 +1,15 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SmartHue · Unwrap Your Magic</title>
+<style>:root{color-scheme:dark;font:16px system-ui;background:#181818;color:#eee}main{max-width:640px;margin:48px auto;padding:0 8px}h1{font-size:24px}select{padding:6px}iframe{border:0;display:block;margin:24px 0}a{color:#ffe6ab}</style>
+<main><a href="../../../">Thư viện paywall</a><h1>SmartHue · Unwrap Your Magic</h1>
+<label>Thiết bị <select id="device"><option value="iphone">iPhone thường</option><option value="466x678">DUO · Gập hoàn toàn</option><option value="duo-partially-folded">DUO · Gập một phần</option><option value="951x669">DUO · Mở</option><option value="820x1180">iPad</option></select></label>
+<iframe title="Banner 342 × 96" width="342" height="96" src="./"></iframe><p id="status" aria-live="polite"></p>
+<a href="../../../downloads/smarthue-magic-banner.zip" download>Tải gói bàn giao HTML và Xcode</a></main>
+<script>
+const picker=document.querySelector('select'), frame=document.querySelector('iframe');
+const selected=new URLSearchParams(location.search).get('device');
+if([...picker.options].some(option=>option.value===selected)) picker.value=selected;
+frame.onload=()=>{document.querySelector('#status').textContent=frame.contentDocument.querySelector('.banner').hidden?'Banner ẩn trên thiết bị này.':''};
+function preview(){frame.src='./?device='+encodeURIComponent(picker.value)}
+picker.onchange=preview;
+preview();
+</script></html>
