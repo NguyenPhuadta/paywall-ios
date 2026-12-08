@@ -10,12 +10,15 @@
 .layout{grid-template-columns:minmax(0,466px) minmax(0,420px)}#stage{overflow:hidden}aside{width:100%;background:#242424;border:0;border-radius:12px;padding:16px}
 aside label{display:grid;gap:8px}aside select{width:100%;min-width:0}details{border-top:1px solid #444;padding:12px 0}summary{cursor:pointer}dd{margin:4px 0 12px;color:#ccc}
 @media(max-width:750px){.layout{display:grid;grid-template-columns:minmax(0,1fr)}aside{grid-row:1}}
+.latest,#device-control{background:#242424;border-radius:12px;padding:12px 16px}.latest p{margin:6px 0 0}.preview-column{min-width:0}.dev-mode .latest{display:none}.dev-mode #device-control{display:grid;gap:8px;margin-bottom:12px}.dev-mode #device-control select{width:100%}.dev-mode .layout{grid-template-columns:minmax(0,466px) minmax(0,1fr)}.doc-tabs{display:flex;gap:6px;flex-wrap:wrap}.doc-tabs button{border:0;border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}.doc-tabs button[aria-pressed=true]{background:#2a4050;color:#a3d5ff}
+@media(max-width:750px){.dev-mode .layout{grid-template-columns:minmax(0,1fr)}.dev-mode aside{grid-row:auto}}
 </style><main><header><h1>SmartHue · Unwrap Your Magic</h1></header>
+<section class="latest"><strong>Bàn giao dev</strong><p>08/12/2026 · iPhone: banner dưới Home, lề 16 pt. DUO gập: banner dưới bộ lọc phòng, lề 20 pt.</p></section>
 
-<div class="layout"><div id="stage"><section id="screen" aria-label="Mô phỏng Home SmartHue"><div class="bar"><span>9:41</span><span>▰</span><div class="status-icons" aria-hidden="true"><img src="assets/iphone/CellularConnection.svg" width="19" alt=""><img src="assets/iphone/Wifi.svg" width="17" alt=""><img src="assets/iphone/Battery.svg" width="27" alt=""></div></div><div class="phone-tools" aria-hidden="true"><span>＋ <small>•••</small></span><span><img src="assets/iphone/Group.svg" width="26" alt=""></span></div><div class="home" lang="en"><h2>Home</h2><div class="rooms"><b>All Lights</b><span>Living Room</span><span>Bedroom</span></div>
+<div class="layout"><div class="preview-column"><div id="stage"><section id="screen" aria-label="Mô phỏng Home SmartHue"><div class="bar"><span>9:41</span><span>▰</span><div class="status-icons" aria-hidden="true"><img src="assets/iphone/CellularConnection.svg" width="19" alt=""><img src="assets/iphone/Wifi.svg" width="17" alt=""><img src="assets/iphone/Battery.svg" width="27" alt=""></div></div><div class="phone-tools" aria-hidden="true"><span>＋ <small>•••</small></span><span><img src="assets/iphone/Group.svg" width="26" alt=""></span></div><div class="home" lang="en"><h2>Home</h2><div class="rooms"><b>All Lights</b><span>Living Room</span><span>Bedroom</span></div>
 <iframe title="Unwrap Your Magic" hidden></iframe>
 <h3>All lights control</h3><div class="row"><span>4 lights are on</span><span class="switch">● On</span></div><h3>Lights</h3><div class="grid"><div class="light"><strong>Signe Lamp 01</strong><small>Living Room</small></div><div class="light"><strong>Hue Bulb</strong><small>Bedroom</small></div><div class="light extra-card"></div><div class="light extra-card"></div></div></div><div class="indicator"></div></section></div>
-<aside><label>Màn hình <select id="device">
+</div><aside><label id="device-control">Màn hình <select id="device">
 <option value="440x956">440 × 956 · iPhone 16 Pro Max, 17 Pro Max</option>
 <option value="420x912">420 × 912 · iPhone Air</option>
 <option value="430x932">430 × 932 · iPhone 14 Pro Max, 15 Plus, 15 Pro Max, 16 Plus</option>
@@ -29,12 +32,9 @@ aside label{display:grid;gap:8px}aside select{width:100%;min-width:0}details{bor
 </select></label>
 <p id="metrics" aria-live="polite"></p>
 <section id="handoff" hidden>
-<h2>Bàn giao dev</h2>
+<h2>Tài liệu dev</h2>
 <p><a id="zip" href="../../../downloads/smarthue-magic-banner.zip" download>Tải gói dev ZIP</a></p>
-<details open><summary>Bố cục SwiftUI</summary><p>iPhone: đặt banner dưới Home, lề ngang 16 pt. DUO gập: đặt dưới bộ lọc phòng, lề 20 pt trong cột nội dung 382 pt. Chiều cao chung 96 pt, bo góc 24 pt.</p></details>
-<details><summary>Font và nội dung</summary><dl><dt>PRO</dt><dd>SF Pro 12 pt · weight 760 · width 132</dd><dt>Unwrap Your Magic</dt><dd>SF Pro Bold 14 pt</dd><dt>With 1tr/month. Auto-Renewal</dt><dd>SF Pro Regular 12 pt · một dòng</dd></dl></details>
-<details><summary>Tài nguyên và đối chiếu</summary><p>Import ChristmasGift.imageset vào Assets.xcassets. Căn ảnh 230 × 96 pt sát phải, dùng đúng mật độ 1×, 2× hoặc 3×.</p><p><a href="index.html">Banner riêng</a> · <a href="iphone-preview.png">Screenshot iPhone</a> · <a href="HANDOFF.md">Thông số đầy đủ</a></p></details>
-</section></aside></div></main>
+<nav class="doc-tabs" aria-label="Mục tài liệu"><button type="button" aria-controls="doc-0" aria-pressed="true">Bố cục SwiftUI</button><button type="button" aria-controls="doc-1" aria-pressed="false">Font và nội dung</button><button type="button" aria-controls="doc-2" aria-pressed="false">Tài nguyên và đối chiếu</button></nav><section id="doc-0"><p>iPhone: đặt banner dưới Home, lề ngang 16 pt. DUO gập: đặt dưới bộ lọc phòng, lề 20 pt trong cột nội dung 382 pt. Chiều cao chung 96 pt, bo góc 24 pt.</p></section><section id="doc-1" hidden><dl><dt>PRO</dt><dd>SF Pro 12 pt · weight 760 · width 132</dd><dt>Unwrap Your Magic</dt><dd>SF Pro Bold 14 pt</dd><dt>With 1tr/month. Auto-Renewal</dt><dd>SF Pro Regular 12 pt · một dòng</dd></dl></section><section id="doc-2" hidden><p>Import ChristmasGift.imageset vào Assets.xcassets. Căn ảnh 230 × 96 pt sát phải, dùng đúng mật độ 1×, 2× hoặc 3×.</p><p><a href="index.html">Banner riêng</a> · <a href="iphone-preview.png">Screenshot iPhone</a> · <a href="HANDOFF.md">Thông số đầy đủ</a></p></section></section></aside></div></main>
 <script src="availability.js"></script><script>
 const picker=document.querySelector('#device'), stage=document.querySelector('#stage'), screen=document.querySelector('#screen'), frame=document.querySelector('iframe');
 const devMode=new URLSearchParams(location.search).get('tab')==='dev';
@@ -43,6 +43,19 @@ document.getElementById('handoff').hidden=!devMode;
 if(location.protocol==='file:'){
  document.getElementById('zip').hidden=true;
  document.getElementById('library').hidden=true;
+}
+if(devMode){
+ document.body.classList.add('dev-mode');
+ document.querySelector('.preview-column').prepend(document.getElementById('device-control'));
+}
+for(const button of document.querySelectorAll('.doc-tabs button')){
+ button.onclick=()=>{
+  for(const item of button.parentElement.children){
+   const active=item===button;
+   item.setAttribute('aria-pressed',String(active));
+   document.getElementById(item.getAttribute('aria-controls')).hidden=!active;
+  }
+ };
 }
 const requested=new URLSearchParams(location.search).get('device');
 if(requested){
