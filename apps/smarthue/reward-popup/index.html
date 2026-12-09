@@ -4,9 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SmartHue — Rewarded Popup Preview</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-page: #101010;
@@ -62,8 +59,7 @@
       --shadow-phone: 0 20px 45px rgba(0, 0, 0, 0.9);
       --shadow-popup: 0 14px 32px rgba(0, 0, 0, 0.55);
 
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: 'Roboto Mono', monospace;
+      --font-sans: "SmartHue SF Pro", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     }
 
     *, *::before, *::after {
@@ -155,7 +151,8 @@
     }
 
     .selection-summary {
-      font-family: var(--font-mono);
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
       font-size: 12px;
       color: var(--ink-muted);
       padding: 6px 12px;
@@ -270,7 +267,8 @@
     }
 
     .option-num {
-      font-family: var(--font-mono);
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
       font-size: 12px;
       font-weight: 500;
       color: var(--ink-secondary);
@@ -432,7 +430,8 @@
     }
 
     .dimmer-val {
-      font-family: var(--font-mono);
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
       font-size: 11px;
       color: var(--ink-muted);
     }
@@ -834,13 +833,16 @@
     #popup-9 .light-card-dialog {
       --card-overhang: 92px;
       --gift-height: 185px;
-      background: radial-gradient(ellipse 48% 96px at 34% 12px, #ff711380, transparent), radial-gradient(ellipse 40% 84px at 67% 15px, #ff5fd275, transparent), #141417;
+      background: radial-gradient(ellipse 48% 96px at 34% 12px, #ff711380, transparent), radial-gradient(ellipse 40% 84px at 67% 15px, #ff5fd275, transparent), #222226;
     }
      .black-gift-scene { position: absolute; left: 50%; top: 0; width: 180px; height: 190px; transform: translate(-50%, -56%) scale(1.18); filter: brightness(1.12); pointer-events: none; }
     .black-gift-base { width: 108px; left: 36px; bottom: 0; --lift: -3px; --roll: 1deg; --cycle: 1.8s; }
     .black-gift-lid { width: 102px; left: 68px; top: 21px; --lift: -12px; --roll: 5deg; --cycle: 1.45s; }
     .black-gift-free { width: 66px; left: 33px; top: 68px; --lift: -9px; --roll: -3deg; --cycle: 1.35s; }
     .black-gift-control { width: 71px; left: 75px; top: 81px; --lift: -8px; --roll: 3deg; --cycle: 1.55s; }
+    .black-gift-base, .black-gift-lid {
+      filter: brightness(1.776) contrast(.91);
+    }
     .black-gift-front { clip-path: polygon(0 22%, 50% 45%, 100% 22%, 100% 100%, 0 100%); }
     #popup-8 .light-card-dialog {
       --card-overhang: 102px;
@@ -992,6 +994,18 @@
       47%, 100% { transform: translateX(100%); }
     }
 
+    #popup-9 .popup-desc:not(:has(.reset-clock)) { color: #d1cdd5; }
+
+    #popup-9 .popup-title {
+      font-family: "SF Pro Expanded", "SmartHue SF Pro", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 20px;
+      font-weight: 650;
+      font-stretch: expanded;
+      font-variation-settings: "wdth" 132, "opsz" 20, "wght" 650;
+      line-height: 1.2;
+      text-wrap: balance;
+    }
+
     .hero-opt3 .popup-title {
       font-size: 22px;
       letter-spacing: -.65px;
@@ -1030,6 +1044,12 @@
     .actions-opt3 .popup-btn-primary:hover {
       background: #eeeeee;
     }
+
+    #popup-9 .popup-btn-primary[data-action="watch"] { font-size: 14px; }
+    #popup-9 .popup-btn-primary[data-action="dismiss"] { font-size: 16px; }
+
+    #popup-9 .popup-btn-secondary { color: #aaa5af; }
+    #popup-9 .popup-btn-secondary:hover { color: #bcb8c0; }
 
     .actions-opt3 .popup-btn-secondary {
       width: 100%;
@@ -1131,7 +1151,8 @@
     }
 
     .option-status {
-      font-family: var(--font-mono);
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
       font-size: 11px;
       color: var(--ink-muted);
       display: inline-flex;
@@ -1634,6 +1655,31 @@
       color: white;
     }
     .actions-opt3 button[hidden] { display: none; }
+    .board-panel .options-grid { display: block; max-width: 980px; margin: auto; }
+    .options-grid .option-col { width: 100%; align-items: center; }
+    .device-tools { display: flex; justify-content: center; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .device-tools select, .device-tools button { font: inherit; font-size: 14px; color: white; background: #303034; border: 0; border-radius: 10px; padding: 10px 12px; }
+    .device-tools output { font-size: 13px; color: #ccc; font-variant-numeric: tabular-nums; }
+    .device-stage { width: 100%; display: flex; justify-content: center; }
+    .device-shell { flex: none; position: relative; }
+    .device-shell .phone-frame { position: absolute; top: 0; left: 0; max-width: none; border: 0; outline: 3px solid #242428; transform-origin: top left; }
+    .device-shell .card-opt3 { max-width: 338px; }
+    .device-shell .phone-notch { width: 90px; }
+    .device-shell [data-flat] .phone-notch { display: none; }
+    .option-col .option-controls { width: min(100%, 360px); }
+    .device-tools [hidden] { display:none; }
+    .board-header nav { display:flex; gap:8px; }
+    .board-header nav a, #dev-panel a { color:inherit; padding:8px; }
+    .board-header nav a[aria-current] { background:#333; border-radius:8px; }
+    #dev-panel .board-panel { margin-top:20px;line-height:1.6; }
+    #dev-panel h2:not(:first-child) {margin-top:20px}
+    @media(min-width:760px) {
+      .options-grid .option-col {display:grid;grid-template-columns:minmax(0,1fr) 210px;align-items:start}
+      .option-meta {grid-column:1/-1}
+      .device-tools {grid-column:2;grid-row:2;display:grid;justify-content:stretch;text-align:left}
+      .device-stage {grid-column:1;grid-row:2}
+      .option-controls {grid-column:1;justify-self:center}
+    }
   </style>
 </head>
 <body>
@@ -1648,122 +1694,19 @@
       </div>
       <span class="brand-title">SmartHue</span>
       <span class="brand-sep" aria-hidden="true"></span>
-      <span class="board-subtitle">Rewarded Popup Preview</span>
+      <a href="../../../index.html#smarthue" style="color:inherit">Thư viện SmartHue</a>
     </div>
-    <div class="header-actions">
-      <div class="selection-summary" id="selectionSummary" aria-live="polite">No option selected</div>
-      <button type="button" class="btn-reset-all" id="resetAllBtn">Reset all</button>
-    </div>
-  </header>
+    <nav aria-label="Review"><a href="#view">Xem</a> <a href="#dev">Dev</a></nav>
+</header>
 
   <main class="board-wrap">
     <div class="board-intro">
-      <h1 class="board-heading">Gift box preview</h1>
-      <p class="board-note">Select “Watch ad (3 more)” to preview completing today’s final ad, “Skip controls” to dismiss, and use the controls below the preview to reopen.</p>
+      <h1 class="board-heading">Black Ribbon Gift</h1>
+      <p class="board-note">Prototype SmartHue · Bấm thử popup hoặc chọn trạng thái để kiểm tra trực tiếp.</p>
     </div>
 
     <section class="board-panel" aria-label="SmartHue gift box preview">
       <div class="options-grid">
-
-        <!-- OPTION 8 -->
-        <article class="option-col" data-option="8">
-          <div class="option-meta">
-            <div class="option-label-group">
-              <span class="option-num">08</span>
-              <div>
-                <h2 class="option-name">Gift Box</h2>
-                <p class="option-desc">Warm amber glow</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="phone-frame" id="phone-8">
-            <div class="phone-notch" aria-hidden="true"></div>
-            <div class="status-bar" aria-hidden="true">
-              <span>9:41</span>
-              <div class="status-icons">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="18" x2="4" y2="14"/><line x1="9" y1="18" x2="9" y2="11"/><line x1="14" y1="18" x2="14" y2="8"/><line x1="19" y1="18" x2="19" y2="8"/></svg>
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="8" width="18" height="10" rx="2"/><line x1="22" y1="10" x2="22" y2="14"/></svg>
-              </div>
-            </div>
-
-            <div class="app-screen" aria-label="SmartHue light controls">
-              <div class="app-topbar">
-                <span class="app-brand">SmartHue</span>
-                <span class="app-menu-btn" aria-hidden="true">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="8" x2="20" y2="8"/><line x1="4" y1="16" x2="20" y2="16"/></svg>
-                </span>
-              </div>
-              <div class="room-pills">
-                <button type="button" class="room-pill active">Living Room</button>
-                <button type="button" class="room-pill">Bedroom</button>
-                <button type="button" class="room-pill">Kitchen</button>
-              </div>
-              <div class="dimmer-card">
-                <div class="dimmer-head"><span>Brightness</span><span class="dimmer-val">72%</span></div>
-                <div class="dimmer-track"><div class="dimmer-fill"></div></div>
-                <div class="scene-row">
-                  <span class="scene-chip active">Warm</span>
-                  <span class="scene-chip">Daylight</span>
-                  <span class="scene-chip">Focus</span>
-                  <span class="scene-chip">Evening</span>
-                </div>
-              </div>
-              <div class="lights-list">
-                <div class="light-item">
-                  <div class="light-info">
-                    <span class="light-icon" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="8"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.05" y2="7.05"/><line x1="16.95" y1="16.95" x2="19.07" y2="19.07"/></svg></span>
-                    <div><div class="light-name">Floor Lamp</div><div class="light-sub">Warm white</div></div>
-                  </div>
-                  <button type="button" class="mini-toggle on" aria-label="Toggle Floor Lamp"><span class="mini-knob"></span></button>
-                </div>
-                <div class="light-item">
-                  <div class="light-info">
-                    <span class="light-icon" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="9" width="18" height="8" rx="2"/></svg></span>
-                    <div><div class="light-name">Ceiling Strip</div><div class="light-sub">Soft amber</div></div>
-                  </div>
-                  <button type="button" class="mini-toggle on" aria-label="Toggle Ceiling Strip"><span class="mini-knob"></span></button>
-                </div>
-                <div class="light-item">
-                  <div class="light-info">
-                    <span class="light-icon" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="4"/><line x1="12" y1="14" x2="12" y2="20"/><line x1="8" y1="20" x2="16" y2="20"/></svg></span>
-                    <div><div class="light-name">Desk Lamp</div><div class="light-sub">Off</div></div>
-                  </div>
-                  <button type="button" class="mini-toggle" aria-label="Toggle Desk Lamp"><span class="mini-knob"></span></button>
-                </div>
-              </div>
-            </div>
-
-            <div class="popup-layer popup-opt3" id="popup-8" role="dialog" aria-label="Gift box dialog">
-              <div class="card-opt3 light-card-dialog">
-                <div class="hero-opt3">
-                  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gift-spectrum"><stop stop-color="#FF7113"/><stop offset="1" stop-color="#FF5FD2"/></linearGradient></defs></svg>
-                  <div class="gift-scene" role="img" aria-label="Open gift box with tickets reading Free Light Control">
-                    <svg class="gift-piece gift-base" viewBox="0 0 520 410" aria-hidden="true" style="isolation:isolate"><defs><mask id="gift-base-alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="520" height="410" style="mask-type:alpha"><image href="assets/reward-gifts/gift-base.png" width="520" height="410"/></mask></defs><g mask="url(#gift-base-alpha)"><image href="assets/reward-gifts/gift-base.png" width="520" height="410"/><rect width="520" height="410" fill="url(#gift-spectrum)" style="mix-blend-mode:color"/></g></svg>
-                    <svg class="gift-piece gift-lid" viewBox="0 0 540 380" aria-hidden="true" style="isolation:isolate"><defs><mask id="gift-lid-alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="540" height="380" style="mask-type:alpha"><image href="assets/reward-gifts/gift-lid.png" width="540" height="380"/></mask></defs><g mask="url(#gift-lid-alpha)"><image href="assets/reward-gifts/gift-lid.png" width="540" height="380"/><rect width="540" height="380" fill="url(#gift-spectrum)" style="mix-blend-mode:color"/></g></svg>
-                    <svg class="gift-piece gift-free" viewBox="0 0 565 376" aria-hidden="true" style="isolation:isolate"><defs><mask id="gift-free-alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="565" height="376" style="mask-type:alpha"><image href="assets/reward-gifts/gift-free.png" width="565" height="376"/></mask></defs><g mask="url(#gift-free-alpha)"><image href="assets/reward-gifts/gift-free.png" width="565" height="376"/><rect width="565" height="376" fill="url(#gift-spectrum)" style="mix-blend-mode:color"/></g></svg>
-                    <svg class="gift-piece gift-control" viewBox="0 0 570 376" aria-hidden="true" style="isolation:isolate"><defs><mask id="gift-control-alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="570" height="376" style="mask-type:alpha"><image href="assets/reward-gifts/gift-control.png" width="570" height="376"/></mask></defs><g mask="url(#gift-control-alpha)"><image href="assets/reward-gifts/gift-control.png" width="570" height="376"/><rect width="570" height="376" fill="url(#gift-spectrum)" style="mix-blend-mode:color"/></g></svg>
-                    <svg class="gift-piece gift-base gift-front" viewBox="0 0 520 410" aria-hidden="true" style="isolation:isolate"><defs><mask id="gift-base-front-alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="520" height="410" style="mask-type:alpha"><image href="assets/reward-gifts/gift-base.png" width="520" height="410"/></mask></defs><g mask="url(#gift-base-front-alpha)"><image href="assets/reward-gifts/gift-base.png" width="520" height="410"/><rect width="520" height="410" fill="url(#gift-spectrum)" style="mix-blend-mode:color"/></g></svg>
-                  </div>
-                  <h3 class="popup-title">Keep the glow going</h3>
-                  <p class="popup-desc">You’re out of light controls. Watch an ad for more turns.</p>
-                </div>
-                <div class="actions-opt3">
-                  <button type="button" class="popup-btn-primary" data-action="watch" data-target="8">
-                    <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2 1.7a.8.8 0 0 1 1.2-.7l7.1 4.3a.8.8 0 0 1 0 1.4L3.2 11A.8.8 0 0 1 2 10.3Z"/></svg>
-                    Watch ad (3 more)
-                  </button>
-                  <button type="button" class="popup-btn-secondary" data-action="dismiss" data-target="8">Skip controls</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="option-controls">
-            <span class="option-status state-open" id="status-8"><span class="status-dot"></span><span>Popup visible</span></span>
-            <button type="button" class="btn-reopen" data-action="reset" data-target="8">Reset</button>
-          </div>
-        </article>
 
         <!-- OPTION 9 -->
         <article class="option-col" data-option="9">
@@ -1777,6 +1720,30 @@
             </div>
           </div>
 
+          <div class="device-tools">
+            <label for="device-model">Màn hình</label>
+            <select id="device-model">
+              <optgroup label="iPhone">
+                <option value="375x667">iPhone SE (3rd gen)</option>
+                <option value="375x812">iPhone 13 mini</option>
+                <option value="390x844">iPhone 12 / 13 / 14</option><option value="414x896">iPhone 11</option><option value="402x874">iPhone 16 Pro / 17</option><option value="420x912">iPhone Air</option><option value="430x932">iPhone 15 Pro Max / 16 Plus</option><option value="393x852" selected>iPhone 16</option>
+                <option value="440x956">iPhone 16 Pro Max</option>
+              </optgroup>
+              <optgroup label="iPhone Duo">
+                <option value="466x678">Duo · Outer display</option>
+                <option value="951x669">Duo · Inner display</option>
+              </optgroup>
+              <optgroup label="iPad">
+                <option value="744x1133">iPad mini</option>
+                <option value="834x1210">iPad Pro 11″ (M4)</option>
+                <option value="1032x1376">iPad Pro 13″ (M4)</option>
+              </optgroup>
+            </select>
+            <button id="rotate-ipad" type="button" hidden>Rotate iPad</button>
+            <label for="review-state">Trạng thái</label><select id="review-state"><option value="open">Mời xem quảng cáo</option><option value="selected">Hết lượt · đếm ngược</option><option value="dismissed">Đã đóng popup</option></select>
+            <output id="device-size" aria-live="polite"></output>
+          </div>
+          <div class="device-stage"><div class="device-shell">
           <div class="phone-frame" id="phone-9">
             <div class="phone-notch" aria-hidden="true"></div>
             <div class="status-bar" aria-hidden="true">
@@ -1837,6 +1804,7 @@
             <div class="popup-layer popup-opt3" id="popup-9" role="dialog" aria-label="Black ribbon gift dialog">
               <div class="card-opt3 light-card-dialog">
                 <div class="hero-opt3">
+                  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gift-spectrum"><stop stop-color="#FF7113"/><stop offset="1" stop-color="#FF5FD2"/></linearGradient></defs></svg>
                   <div class="black-gift-scene" role="img" aria-label="Open black gift box with floating Free Light Control tickets">
                     <svg class="gift-piece black-gift-base" viewBox="0 0 540 492" aria-hidden="true" style="isolation:isolate"><defs><mask id="black-alpha-black-gift-base" maskUnits="userSpaceOnUse" x="0" y="0" width="540" height="492" style="mask-type:alpha"><image href="assets/reward-gifts/black-gift-base.png" width="540" height="492"/></mask></defs><g mask="url(#black-alpha-black-gift-base)"><image href="assets/reward-gifts/black-gift-base.png" width="540" height="492"/><rect width="540" height="492" fill="url(#gift-spectrum)" opacity="0.44" style="mix-blend-mode:color"/></g></svg>
                     <svg class="gift-piece black-gift-lid" viewBox="0 0 600 529" aria-hidden="true" style="isolation:isolate"><defs><mask id="black-alpha-black-gift-lid" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="529" style="mask-type:alpha"><image href="assets/reward-gifts/black-gift-lid.png" width="600" height="529"/></mask></defs><g mask="url(#black-alpha-black-gift-lid)"><image href="assets/reward-gifts/black-gift-lid.png" width="600" height="529"/><rect width="600" height="529" fill="url(#gift-spectrum)" opacity="0.32" style="mix-blend-mode:color"/></g></svg>
@@ -1845,19 +1813,20 @@
                     <svg class="gift-piece black-gift-base black-gift-front" viewBox="0 0 540 492" aria-hidden="true" style="isolation:isolate"><defs><mask id="black-alpha-black-gift-front" maskUnits="userSpaceOnUse" x="0" y="0" width="540" height="492" style="mask-type:alpha"><image href="assets/reward-gifts/black-gift-base.png" width="540" height="492"/></mask></defs><g mask="url(#black-alpha-black-gift-front)"><image href="assets/reward-gifts/black-gift-base.png" width="540" height="492"/><rect width="540" height="492" fill="url(#gift-spectrum)" opacity="0.44" style="mix-blend-mode:color"/></g></svg>
                   </div>
                   <h3 class="popup-title">Keep the glow going</h3>
-                  <p class="popup-desc">You’re out of light controls. Watch an ad for more turns.</p>
+                  <p class="popup-desc">No free controls left.<br>Watch an ad to get 3 more.</p>
                 </div>
                 <div class="actions-opt3">
                   <button type="button" class="popup-btn-primary" data-action="watch" data-target="9">
                     <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2 1.7a.8.8 0 0 1 1.2-.7l7.1 4.3a.8.8 0 0 1 0 1.4L3.2 11A.8.8 0 0 1 2 10.3Z"/></svg>
                     Watch ad (3 more)
                   </button>
-                  <button type="button" class="popup-btn-secondary" data-action="dismiss" data-target="9">Skip controls</button>
+                  <button type="button" class="popup-btn-secondary" data-action="dismiss" data-target="9">Continue without controls</button>
                 </div>
               </div>
             </div>
           </div>
 
+          </div></div>
           <div class="option-controls">
             <span class="option-status state-open" id="status-9"><span class="status-dot"></span><span>Popup visible</span></span>
             <button type="button" class="btn-reopen" data-action="reset" data-target="9">Reset</button>
@@ -1866,19 +1835,38 @@
 
       </div>
     </section>
-  </main>
+  </main><main id="dev-panel" class="board-wrap" hidden><h1>Bàn giao · Black Ribbon Gift</h1><section class="board-panel"><h2>Luồng tương tác</h2><p>Watch ad mô phỏng lượt quảng cáo cuối. Đồng hồ đếm tới 0 giờ địa phương. Got it đóng popup. Reopen khôi phục trạng thái trước khi đóng.</p><h2>Giao diện</h2><p>Popup rộng tối đa 338 pt. Tiêu đề SF Pro Expanded 20 pt, Watch ad 14 pt và Got it 16 pt. Gradient nút chính từ #FF7113 tới #FF5FD2.</p><h2>Chuyển động</h2><p>Nắp, hai vé và thân hộp nổi lệch nhịp. Lớp mặt trước che chân vé. Khi bật Reduce Motion, cụm quà hiển thị tĩnh.</p><a href="../../../downloads/smarthue-reward-popup.zip" download>Tải HTML và 4 lớp ảnh PNG</a></section></main>
 
 
   <script>
     (function () {
-      const optionNames = {
-        '8': 'Option 08 — Gift Box',
-        '9': 'Option 09 — Black Ribbon Gift'
-      };
+      const picker = document.querySelector('#device-model');
+      const rotate = document.querySelector('#rotate-ipad');
+      const stage = document.querySelector('.device-stage');
+      const shell = stage.querySelector('.device-shell');
+      const frame = shell.querySelector('.phone-frame');
+      let landscape = false;
+      function fitDevice() {
+        let [width, height] = picker.value.split('x').map(Number);
+        const tablet = picker.selectedOptions[0].parentElement.label === 'iPad';
+        if (tablet && landscape) [width, height] = [height, width];
+        rotate.hidden = !tablet;
+        frame.toggleAttribute('data-flat', tablet || ['375x667','951x669','466x678'].includes(picker.value));
+        const scale = Math.min(1, (stage.clientWidth - 8) / width, Math.max(440, window.innerHeight * .76) / height);
+        frame.style.width = width + 'px';
+        frame.style.height = height + 'px';
+        frame.style.transform = 'scale(' + scale + ')';
+        shell.style.width = width * scale + 'px';
+        shell.style.height = height * scale + 'px';
+        document.querySelector('#device-size').textContent = width + ' × ' + height + ' pt';
+      }
+      picker.addEventListener('change', () => { landscape = false; fitDevice(); });
+      rotate.addEventListener('click', () => { landscape = !landscape; fitDevice(); });
+      new ResizeObserver(fitDevice).observe(stage);
+      window.addEventListener('resize', fitDevice);
+      fitDevice();
 
-      const selectionSummary = document.getElementById('selectionSummary');
-      const resetAllBtn = document.getElementById('resetAllBtn');
-      const state = { '8': 'open', '9': 'open' };
+      const state = { '9': 'open' };
 
       const deadlines = new Map();
       function completeAd(id) {
@@ -1932,22 +1920,15 @@
       setInterval(tick, 1000);
       document.addEventListener('visibilitychange', tick);
 
-      function updateSummary() {
-        const selected = Object.keys(state).filter(function (k) {
-          return state[k] === 'selected';
-        });
-        if (selected.length === 0) {
-          selectionSummary.textContent = 'No option selected';
-          selectionSummary.classList.remove('has-selection');
-        } else if (selected.length === 1) {
-          selectionSummary.textContent = 'Selected: ' + optionNames[selected[0]];
-          selectionSummary.classList.add('has-selection');
-        } else {
-          selectionSummary.textContent = 'Selected: Options ' + selected.join(', ');
-          selectionSummary.classList.add('has-selection');
-        }
-      }
-
+      const reviewState = document.querySelector('#review-state');
+      function updateSummary() { reviewState.value = state['9']; }
+      reviewState.onchange = () => {
+        const next = reviewState.value;
+        if (next === 'open') clearReward('9');
+        if (next === 'selected' && !deadlines.has('9')) completeAd('9');
+        state['9'] = next;
+        renderOption('9');
+      };
       function renderOption(id) {
         const popup = document.getElementById('popup-' + id);
         const phone = document.getElementById('phone-' + id);
@@ -2022,14 +2003,18 @@
         }
       });
 
-      resetAllBtn.addEventListener('click', function () {
-        Object.keys(state).forEach(function (id) {
-          clearReward(id);
-          state[id] = 'open';
-          renderOption(id);
+      function showTab() {
+        const dev = location.hash === '#dev';
+        document.querySelector('main.board-wrap').hidden = dev;
+        document.querySelector('#dev-panel').hidden = !dev;
+        document.querySelectorAll('.board-header nav a').forEach(a => {
+          if (a.hash === (dev ? '#dev' : '#view')) a.setAttribute('aria-current','page');
+          else a.removeAttribute('aria-current');
         });
-        updateSummary();
-      });
+        if (!dev) fitDevice();
+      }
+      window.addEventListener('hashchange',showTab);
+      showTab();
     })();
   </script>
 </body>
