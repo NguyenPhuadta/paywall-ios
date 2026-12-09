@@ -8,14 +8,14 @@ window.renderRewardReview = function ({pw, url, frame, dropdown, iphoneSizes, fi
   const download = url('downloads/smarthue-reward-popup.zip');
   const deviceParams = device => device === 'duo-partial' ? {device:'951x669', posture:'partial'} : {device};
   const controls = prefix => `<div class="box"><h3>Màn hình</h3>${dropdown(prefix+'-device','Màn hình',devices,'default')}</div><div class="box"><h3>Trạng thái</h3>${dropdown(prefix+'-state','Trạng thái',states,'open')}</div>`;
-  const demo = (label,params) => `<figure class="ob-f">${frame(pw,'',{...params,ui:'clean1'})}<figcaption class="phone-caption">${label}</figcaption></figure>`;
+  const demo = (label,params) => `<figure class="ob-f">${frame(pw,'',{...params,ui:'title22'})}<figcaption class="phone-caption">${label}</figcaption></figure>`;
   const resources = [['base','Thân hộp'],['lid','Nắp và nơ'],['free','Vé FREE'],['control','Vé LIGHT CONTROL']].map(([id,label])=>`<div class="box"><img loading="lazy" src="${asset(id)}" alt="${label}"><h3>${label}</h3><a href="${asset(id)}" download>Tải PNG</a></div>`).join('');
   const docs = {
     'Gói dev': `<p>Prototype HTML, ảnh PNG trong suốt và chuyển động CSS.</p><a class="download" href="${download}" download>Tải gói dev</a>`,
     'Animation':'<p>Thân hộp và mép trước nổi cùng nhịp. Nắp, vé FREE và vé LIGHT CONTROL chuyển động độc lập. Reduce Motion hiển thị khung tĩnh.</p>',
     'Layer': `<div class="resource-grid">${resources}</div>`,
     'Đo': table(['Thành phần','Kích thước'],[['Popup','Rộng tối đa 338 pt'],['Duo · Màn trong','Gập một phần: căn giữa nửa phải. Mở phẳng: căn giữa toàn màn.'],['Nút chính','Cao 44 pt'],['Đồng hồ','34 pt, chữ số có độ rộng cố định']]),
-    'Font': table(['Thành phần','Font'],[['Tiêu đề','SF Pro Expanded · 20 pt'],['Watch ad','SF Pro Semibold · 14 pt'],['Got it','SF Pro Semibold · 16 pt']]),
+    'Font': table(['Thành phần','Font'],[['Tiêu đề','SF Pro Expanded · 22 pt khi mời xem, 20 pt khi hết lượt'],['Watch ad','SF Pro Semibold · 14 pt'],['Got it','SF Pro Semibold · 16 pt']]),
     'Chuỗi': table(['Trạng thái','Nội dung'],[['Mời xem','Keep the glow going'],['Mô tả','No free controls left. Watch an ad to get 3 more.'],['Hành động','Watch ad (3 more) · Continue without controls'],['Hết lượt','Out of free controls · More free controls in · Got it']])
   };
   document.querySelector('#app').innerHTML=`<nav class="pvbar"><span>SmartHue · 09/12/2026</span><a href="${url('apps/smarthue/2026-12-09/')}">Tất cả</a><a href="${url(pw.detail)}" aria-current="page">${pw.name}</a><div class="pvtabs" role="tablist"><button id="tab-view" role="tab" aria-controls="pvView">Xem</button><button id="tab-dev" role="tab" aria-controls="pvDev">Dev</button></div></nav>
@@ -29,7 +29,7 @@ window.renderRewardReview = function ({pw, url, frame, dropdown, iphoneSizes, fi
     const state=$(`[data-control="${prefix}-state"]`).value;
     const iframe=$(prefix==='view'?'#prototype iframe':'#dev-phone iframe');
     iframe.title=`${pw.name} · ${states.find(x=>x[0]===state)[1]}`;
-    iframe.src=url(pw.preview)+'?'+new URLSearchParams({...deviceParams(device),state,ui:'clean1'});
+    iframe.src=url(pw.preview)+'?'+new URLSearchParams({...deviceParams(device),state,ui:'title22'});
     fitFrames();
   }
   for(const prefix of ['view','dev']) for(const field of ['device','state']) $(`[data-control="${prefix}-${field}"]`).onchange=()=>render(prefix);
