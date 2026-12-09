@@ -1672,6 +1672,7 @@
     html, body { width:100%;height:100%;margin:0;overflow:hidden }
     #phone-9 { width:100%;height:100%;max-width:none;border:0;border-radius:0;aspect-ratio:auto; }
     #popup-9 .card-opt3 { max-width:338px; }
+    #popup-9.duo-partial { padding-left: calc(50% + 16px); }
     .phone-notch { width:90px; }
   </style>
 </head><body>          <div class="phone-frame" id="phone-9">
@@ -1763,6 +1764,7 @@ const watch=popup.querySelector('[data-action="watch"]');
 const close=popup.querySelector('[data-action="dismiss"]');
 const params=new URLSearchParams(location.search);
 const device=params.get('device')||'';
+popup.classList.toggle('duo-partial', device==='951x669' && params.get('posture')==='partial');
 if(device==='compact'||['466x678','951x669'].includes(device)||Math.min(innerWidth,innerHeight)>=700) document.querySelector('.phone-notch').hidden=true;
 let timer;
 function change(state){
