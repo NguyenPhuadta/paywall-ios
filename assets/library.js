@@ -78,7 +78,7 @@ document.body.append(handoffScript);
 const commentScript=document.createElement('script');commentScript.src=url('assets/review-comments.js?v=handoff1');commentScript.dataset.paywall=pw.id;document.body.append(commentScript);
 setDev('pack');if(location.hash==='#dev')setTab(true);else loadPrototype();fitFrames();
 }
-if(page==='home')home();else if(page==='batch')batch();else detail();let fitRequest=0;addEventListener('resize',()=>{if(!fitRequest)fitRequest=requestAnimationFrame(()=>{fitRequest=0;fitFrames()})});
+if(page==='home')home();else if(page==='batch')batch();else if(pw.id==='smarthue-reward-popup')window.renderRewardReview({pw,url,frame,dropdown,iphoneSizes,fitFrames,table});else detail();let fitRequest=0;addEventListener('resize',()=>{if(!fitRequest)fitRequest=requestAnimationFrame(()=>{fitRequest=0;fitFrames()})});
 // Keep only nearby visible demos alive, including the Dev tab preview.
 const unloadTimers=new WeakMap();
 const previewVisibility=new IntersectionObserver(entries=>entries.forEach(({target:iframe,isIntersecting})=>{
