@@ -8,7 +8,7 @@ window.renderRewardReview = function ({pw, url, frame, dropdown, iphoneSizes, fi
   const download = url('downloads/smarthue-reward-popup.zip');
   const deviceParams = device => device === 'duo-partial' ? {device:'951x669', posture:'partial'} : {device};
   const controls = prefix => `<div class="box"><h3>Màn hình</h3>${dropdown(prefix+'-device','Màn hình',devices,'default')}</div><div class="box"><h3>Trạng thái</h3>${dropdown(prefix+'-state','Trạng thái',states,'open')}</div>`;
-  const demo = (label,params) => `<figure class="ob-f">${frame(pw,'',params)}<figcaption class="phone-caption">${label}</figcaption></figure>`;
+  const demo = (label,params) => `<figure class="ob-f">${frame(pw,'',{...params,ui:'clean1'})}<figcaption class="phone-caption">${label}</figcaption></figure>`;
   const resources = [['base','Thân hộp'],['lid','Nắp và nơ'],['free','Vé FREE'],['control','Vé LIGHT CONTROL']].map(([id,label])=>`<div class="box"><img loading="lazy" src="${asset(id)}" alt="${label}"><h3>${label}</h3><a href="${asset(id)}" download>Tải PNG</a></div>`).join('');
   const docs = {
     'Gói dev': `<p>Prototype HTML, ảnh PNG trong suốt và chuyển động CSS.</p><a class="download" href="${download}" download>Tải gói dev</a>`,
@@ -29,7 +29,7 @@ window.renderRewardReview = function ({pw, url, frame, dropdown, iphoneSizes, fi
     const state=$(`[data-control="${prefix}-state"]`).value;
     const iframe=$(prefix==='view'?'#prototype iframe':'#dev-phone iframe');
     iframe.title=`${pw.name} · ${states.find(x=>x[0]===state)[1]}`;
-    iframe.src=url(pw.preview)+'?'+new URLSearchParams({...deviceParams(device),state});
+    iframe.src=url(pw.preview)+'?'+new URLSearchParams({...deviceParams(device),state,ui:'clean1'});
     fitFrames();
   }
   for(const prefix of ['view','dev']) for(const field of ['device','state']) $(`[data-control="${prefix}-${field}"]`).onchange=()=>render(prefix);
