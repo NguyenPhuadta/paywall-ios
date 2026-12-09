@@ -1,5 +1,7 @@
 # SmartHue · Unwrap Your Magic
 
+Banner trên iPhone và DUO gập: [banner_3 trong Figma SmartHue](https://www.figma.com/design/bjvffzfTWFFVR4PvEV7iyT/-SmartHue----Paywall?node-id=1417-50157&t=BGFGCBdn7u26HWlG-1).
+
 Mẫu đối chiếu là [frame 25933:3612 trong Figma](https://www.figma.com/design/mklhEcafiTfj9FoGIUhA0M/?node-id=25933-3612). Mở index.html để xem bản HTML và preview.png để xem ảnh Chrome ở 342 × 96 px.
 
 ## Bố cục SwiftUI
