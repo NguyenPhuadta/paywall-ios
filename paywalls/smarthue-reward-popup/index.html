@@ -1676,6 +1676,17 @@
     #popup-9 .card-opt3 { max-width:338px; }
     #popup-9.duo-partial { padding-left: calc(50% + 16px); }
     .phone-notch { width:90px; }
+
+    #phone-9 { container: reward-screen / size; }
+    @container reward-screen (min-width: 700px) and (min-height: 700px) {
+      #popup-9 .card-opt3 { zoom: 1.25; }
+    }
+    @container reward-screen (min-width: 810px) and (min-height: 810px) {
+      #popup-9 .card-opt3 { zoom: 1.4; }
+    }
+    @container reward-screen (min-width: 1000px) and (min-height: 1000px) {
+      #popup-9 .card-opt3 { zoom: 1.5; }
+    }
   </style>
 </head><body>          <div class="phone-frame" id="phone-9">
             <div class="phone-notch" aria-hidden="true"></div>
