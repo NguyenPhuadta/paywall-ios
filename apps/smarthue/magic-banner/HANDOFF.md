@@ -2,12 +2,12 @@
 
 Banner trên iPhone và DUO gập: [banner_3 trong Figma SmartHue](https://www.figma.com/design/bjvffzfTWFFVR4PvEV7iyT/-SmartHue----Paywall?node-id=1417-50157&t=BGFGCBdn7u26HWlG-1).
 
-Mẫu đối chiếu là [frame 25933:3612 trong Figma](https://www.figma.com/design/mklhEcafiTfj9FoGIUhA0M/?node-id=25933-3612). Mở index.html để xem bản HTML và preview.png để xem ảnh Chrome ở 342 × 96 px.
+Mẫu đối chiếu là [frame 1417:122619 trong Figma](https://www.figma.com/design/bjvffzfTWFFVR4PvEV7iyT/?node-id=1417-122619). Mở index.html để xem bản HTML và preview.png để xem ảnh Chrome ở 342 × 96 px.
 
 ## Bố cục SwiftUI
 
-- Trên DUO gập, khung 342 × 96 pt. Trên iPhone, chiều rộng bằng chiều rộng màn trừ 32 pt, chiều cao 96 pt, bo 24 pt. Nền chuyển ngang từ #3F0000 sang #730000.
-- Import assets/ChristmasGift.imageset vào Assets.xcassets. Đặt Image("ChristmasGift") ở kích thước 230 × 96 pt, căn trailing trong khung. Clip theo góc bo của banner. Ảnh đã có quà, ánh sáng và tuyết.
+- Trên DUO gập, khung 342 × 96 pt. Trên iPhone, chiều rộng bằng chiều rộng màn trừ 32 pt, chiều cao 96 pt, bo 24 pt. Nền chuyển ngang từ #3F0000 sang #FF6565.
+- Import assets/ChristmasGift.imageset vào Assets.xcassets. Đặt Image("ChristmasGift") ở kích thước 152 × 96 pt, căn trailing trong khung. Clip theo góc bo của banner. Ảnh đã có quà, ánh sáng và tuyết.
 - Đặt viền trong 2 pt màu #FEEAAB, mờ dần sang phải theo mẫu HTML.
 - Cột chữ bắt đầu tại x = 16, y = 12. Tag 57 × 25 pt. Từ đáy tag đến khung tiêu đề là 10 pt. Xếp dòng giá ngay dưới khung tiêu đề.
 
