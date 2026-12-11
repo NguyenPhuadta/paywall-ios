@@ -35,6 +35,9 @@ body {
 }
 
 .gift-art {
+  height:96px;
+  width:auto;
+  max-width:none;
   position:absolute;
   top:0;
   right:0;
