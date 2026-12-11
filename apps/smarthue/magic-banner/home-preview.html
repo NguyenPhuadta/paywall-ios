@@ -31,7 +31,7 @@ function render(){
  stage.style.height=h*scale+'px';
  const visible=showsSmartHueBanner(...previewDevices.get(id));
  frame.hidden=!visible;
- if(visible && frame.getAttribute('src')!=='./index.html?device='+id)frame.src='./index.html?device='+id;
+ if(visible && frame.getAttribute('src')!=='./index.html?v=full-glow&device='+id)frame.src='./index.html?v=full-glow&device='+id;
  }
 new ResizeObserver(render).observe(stage);render();
 </script></html>
