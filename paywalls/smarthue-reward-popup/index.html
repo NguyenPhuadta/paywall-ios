@@ -1785,13 +1785,28 @@ settingsDemo.onkeydown=e=>{if(e.key==='Escape') backToApp.click()};
 const rewardTitle=document.querySelector('#popup-9 .popup-title');
 const rewardDesc=document.querySelector('#popup-9 .popup-desc');
 const rewardButton=document.querySelector('#popup-9 [data-action="watch"]');
+const german=new URLSearchParams(location.search).get('lang')==='de';
+rewardPopup.lang=german?'de':'en';
+if(german){
+ rewardPopup.setAttribute('aria-label','Belohnung');
+ rewardPopup.querySelector('.black-gift-scene').setAttribute('aria-label','Geschenk mit zwei Gutscheinen');
+ rewardTitle.textContent='Lass es leuchten';
+ rewardDesc.innerHTML='Keine Gratisaktionen mehr.<br>Hol dir 3 weitere mit einem Spot.';
+ rewardButton.lastChild.textContent=' Werbung ansehen (+3)';
+ rewardPopup.querySelector('[data-action="dismiss"]').textContent='Ohne Steuerung fortfahren';
+ settingsDemo.lang='de';
+ settingsDemo.querySelector('h2').textContent='Einstellungen';
+ switches[0].lastChild.textContent='WLAN';
+ switches[1].lastChild.textContent='Mobile Daten';
+ settingsDemo.querySelector('p').textContent='Demo: Aktiviere WLAN oder mobile Daten und kehre zu SmartHue zurück.';
+}
 const normal=[rewardTitle.textContent,rewardDesc.innerHTML,rewardButton.innerHTML];
 rewardDesc.setAttribute('aria-live','polite');
 function showOffline(active){
  document.querySelector('#popup-9 .black-gift-scene').classList.toggle('is-offline',active);
- rewardTitle.textContent=active?'You’re offline':normal[0];
- rewardDesc.innerHTML=active?'Reconnect to watch an ad<br>and claim your reward.':normal[1];
- rewardButton.innerHTML=active?'Check connection':normal[2];
+ rewardTitle.textContent=active?(german?'Du bist offline':'You’re offline'):normal[0];
+ rewardDesc.innerHTML=active?(german?'Geh wieder online, sieh dir Werbung an und hol dir deine Belohnung.':'Reconnect to watch an ad<br>and claim your reward.'):normal[1];
+ rewardButton.innerHTML=active?(german?'Verbindung prüfen':'Check connection'):normal[2];
 }
 let timer,current;
 function change(state){
@@ -1801,11 +1816,11 @@ function change(state){
  popup.classList.toggle('is-dismissed',state==='dismissed');
  if(state==='selected'){
   watch.hidden=true;
-  popup.querySelector('.popup-title').textContent='Out of free controls';
+  popup.querySelector('.popup-title').textContent=german?'Limit erreicht':'Out of free controls';
   const desc=popup.querySelector('.popup-desc');
-  desc.innerHTML='More free controls in<span class="reset-clock" role="timer"></span>';
+  desc.innerHTML=(german?'Neue Gratisaktionen in':'More free controls in')+'<span class="reset-clock" role="timer"></span>';
   close.classList.replace('popup-btn-secondary','popup-btn-primary');
-  close.textContent='Got it';
+  close.textContent=german?'Verstanden':'Got it';
   const midnight=new Date();midnight.setHours(24,0,0,0);
   function tick(){const n=Math.max(0,Math.ceil((midnight-Date.now())/1000));
    if(!n){const u=new URL(location.href);u.searchParams.set('state','open');location.replace(u);return;}
