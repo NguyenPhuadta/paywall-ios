@@ -837,7 +837,10 @@
     }
      .black-gift-scene { position: absolute; left: 50%; top: 0; width: 180px; height: 190px; transform: translate(-50%, -56%) scale(1.18); filter: brightness(1.12); pointer-events: none; }
     .black-gift-scene.is-offline { filter: brightness(1.12) grayscale(1); }
-    .black-gift-scene.is-offline .gift-piece { animation-play-state: paused; }
+    .black-gift-scene.is-offline .black-gift-lid { top: 31px; left: 64px; --lift: -8px; --roll: 3deg; }
+    @media (prefers-reduced-motion: no-preference) {
+      .black-gift-lid { transition: top 250ms ease, left 250ms ease; }
+    }
     .black-gift-base { width: 108px; left: 36px; bottom: 0; --lift: -3px; --roll: 1deg; --cycle: 1.8s; }
     .black-gift-lid { width: 102px; left: 68px; top: 21px; --lift: -12px; --roll: 5deg; --cycle: 1.45s; }
     .black-gift-free { width: 66px; left: 33px; top: 68px; --lift: -9px; --roll: -3deg; --cycle: 1.35s; }

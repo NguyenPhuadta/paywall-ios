@@ -5,14 +5,14 @@ window.renderRewardReview = function ({pw, url, frame, dropdown, iphoneSizes, fi
   }
   const states = [['open','Mời xem quảng cáo'],['offline','Mất mạng · Bấm Watch ad để thử'],['selected','Hết lượt · đếm ngược'],['dismissed','Đã đóng']];
   const asset = name => url(`apps/smarthue/reward-popup/assets/reward-gifts/black-gift-${name}.png`);
-  const download = url('downloads/smarthue-reward-popup.zip?v=offline3');
+  const download = url('downloads/smarthue-reward-popup.zip?v=offline4');
   const deviceParams = device => device === 'duo-partial' ? {device:'951x669', posture:'partial'} : {device};
   const controls = prefix => `<div class="box"><h3>Màn hình</h3>${dropdown(prefix+'-device','Màn hình',devices,'default')}</div><div class="box"><h3>Trạng thái</h3>${dropdown(prefix+'-state','Trạng thái',states,'open')}</div>`;
-  const demo = (label,params) => `<figure class="ob-f">${frame(pw,'',{...params,ui:'offline3'})}<figcaption class="phone-caption">${label}</figcaption></figure>`;
+  const demo = (label,params) => `<figure class="ob-f">${frame(pw,'',{...params,ui:'offline4'})}<figcaption class="phone-caption">${label}</figcaption></figure>`;
   const resources = [['base','Thân hộp'],['lid','Nắp và nơ'],['free','Vé FREE'],['control','Vé LIGHT CONTROL']].map(([id,label])=>`<div class="box"><img loading="lazy" src="${asset(id)}" alt="${label}"><h3>${label}</h3><a href="${asset(id)}" download>Tải PNG</a></div>`).join('');
   const docs = {
     'Gói dev': `<p>Prototype HTML, ảnh PNG trong suốt và chuyển động CSS.</p><a class="download" href="${download}" download>Tải gói dev</a>`,
-    'Mất mạng':'<p>Tắt mạng → mở app → mở Reward. Vẫn hiện Watch ad. Chỉ khi bấm Watch ad mới báo lỗi, giữ nguyên lượt. Khi báo lỗi, hộp quà và hai vé chuyển đen trắng, dừng tại chỗ. Khi kết nối lại thành công, khôi phục màu và chuyển động theo cài đặt Reduce Motion. Demo mô phỏng mất mạng ở lần bấm đầu. Try again kiểm tra lại kết nối. Có mạng thì trở về lời mời xem, vẫn offline thì giữ popup. Continue without controls đóng popup.</p>',
+    'Mất mạng':'<p>Tắt mạng → mở app → mở Reward. Vẫn hiện Watch ad. Chỉ khi bấm Watch ad mới báo lỗi, giữ nguyên lượt. Khi báo lỗi, hộp quà và hai vé chuyển đen trắng, vẫn bay. Nắp hạ 10 pt, dịch trái 4 pt, biên độ bay còn 8 pt. Thử lại thành công thì khôi phục màu và vị trí nắp. Reduce Motion vẫn giữ hình tĩnh. Demo mô phỏng mất mạng ở lần bấm đầu. Try again kiểm tra lại kết nối. Có mạng thì trở về lời mời xem, vẫn offline thì giữ popup. Continue without controls đóng popup.</p>',
     'Animation':'<p>Thân hộp và mép trước nổi cùng nhịp. Nắp, vé FREE và vé LIGHT CONTROL chuyển động độc lập. Reduce Motion hiển thị khung tĩnh.</p>',
     'Layer': `<div class="resource-grid">${resources}</div>`,
     'Đo': table(['Thành phần','Kích thước'],[['Popup','Rộng tối đa 338 pt trên iPhone và Duo. iPad mini ×1,25 · Pro 11″ ×1,4 · Pro 13″ ×1,5 cho toàn popup.'],['Duo · Màn trong','Gập một phần: căn giữa nửa phải. Mở phẳng: căn giữa toàn màn.'],['Nút chính','Cao 44 pt'],['Đồng hồ','34 pt, chữ số có độ rộng cố định']]),
@@ -30,7 +30,7 @@ window.renderRewardReview = function ({pw, url, frame, dropdown, iphoneSizes, fi
     const state=$(`[data-control="${prefix}-state"]`).value;
     const iframe=$(prefix==='view'?'#prototype iframe':'#dev-phone iframe');
     iframe.title=`${pw.name} · ${states.find(x=>x[0]===state)[1]}`;
-    iframe.src=url(pw.preview)+'?'+new URLSearchParams({...deviceParams(device),state,ui:'offline3'});
+    iframe.src=url(pw.preview)+'?'+new URLSearchParams({...deviceParams(device),state,ui:'offline4'});
     fitFrames();
   }
   for(const prefix of ['view','dev']) for(const field of ['device','state']) $(`[data-control="${prefix}-${field}"]`).onchange=()=>render(prefix);
