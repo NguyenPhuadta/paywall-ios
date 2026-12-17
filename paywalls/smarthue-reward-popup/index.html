@@ -1785,9 +1785,10 @@ settingsDemo.onkeydown=e=>{if(e.key==='Escape') backToApp.click()};
 const rewardTitle=document.querySelector('#popup-9 .popup-title');
 const rewardDesc=document.querySelector('#popup-9 .popup-desc');
 const rewardButton=document.querySelector('#popup-9 [data-action="watch"]');
-const german=new URLSearchParams(location.search).get('lang')==='de';
-rewardPopup.lang=german?'de':'en';
-if(german){
+const requestedLang=new URLSearchParams(location.search).get('lang');
+const lang=['de','da'].includes(requestedLang)?requestedLang:'en';
+rewardPopup.lang=lang;
+if(lang==='de'){
  rewardPopup.setAttribute('aria-label','Belohnung');
  rewardPopup.querySelector('.black-gift-scene').setAttribute('aria-label','Geschenk mit zwei Gutscheinen');
  rewardTitle.textContent='Lass es leuchten';
@@ -1800,13 +1801,26 @@ if(german){
  switches[1].lastChild.textContent='Mobile Daten';
  settingsDemo.querySelector('p').textContent='Demo: Aktiviere WLAN oder mobile Daten und kehre zu SmartHue zurück.';
 }
+else if(lang==='da'){
+ rewardPopup.setAttribute('aria-label','Belønning');
+ rewardPopup.querySelector('.black-gift-scene').setAttribute('aria-label','Gave med to gavekort');
+ rewardTitle.textContent='Lad lyset skinne';
+ rewardDesc.innerHTML='Du har ingen gratis tryk tilbage.<br>Se en reklame og få 3 mere.';
+ rewardButton.lastChild.textContent=' Se reklame (+3)';
+ rewardPopup.querySelector('[data-action="dismiss"]').textContent='Fortsæt uden styring';
+ settingsDemo.lang='da';
+ settingsDemo.querySelector('h2').textContent='Indstillinger';
+ switches[0].lastChild.textContent='Wi-Fi';
+ switches[1].lastChild.textContent='Mobildata';
+ settingsDemo.querySelector('p').textContent='Demo: Slå Wi-Fi eller mobildata til, og vend tilbage til SmartHue.';
+}
 const normal=[rewardTitle.textContent,rewardDesc.innerHTML,rewardButton.innerHTML];
 rewardDesc.setAttribute('aria-live','polite');
 function showOffline(active){
  document.querySelector('#popup-9 .black-gift-scene').classList.toggle('is-offline',active);
- rewardTitle.textContent=active?(german?'Du bist offline':'You’re offline'):normal[0];
- rewardDesc.innerHTML=active?(german?'Geh wieder online, sieh dir Werbung an und hol dir deine Belohnung.':'Reconnect to watch an ad<br>and claim your reward.'):normal[1];
- rewardButton.innerHTML=active?(german?'Verbindung prüfen':'Check connection'):normal[2];
+ rewardTitle.textContent=active?(lang==='da'?'Du er offline':lang==='de'?'Du bist offline':'You’re offline'):normal[0];
+ rewardDesc.innerHTML=active?(lang==='da'?'Gå online igen, se en reklame og få din belønning.':lang==='de'?'Geh wieder online, sieh dir Werbung an und hol dir deine Belohnung.':'Reconnect to watch an ad<br>and claim your reward.'):normal[1];
+ rewardButton.innerHTML=active?(lang==='da'?'Tjek forbindelsen':lang==='de'?'Verbindung prüfen':'Check connection'):normal[2];
 }
 let timer,current;
 function change(state){
@@ -1816,11 +1830,11 @@ function change(state){
  popup.classList.toggle('is-dismissed',state==='dismissed');
  if(state==='selected'){
   watch.hidden=true;
-  popup.querySelector('.popup-title').textContent=german?'Limit erreicht':'Out of free controls';
+  popup.querySelector('.popup-title').textContent=lang==='da'?'Grænsen er nået':lang==='de'?'Limit erreicht':'Out of free controls';
   const desc=popup.querySelector('.popup-desc');
-  desc.innerHTML=(german?'Neue Gratisaktionen in':'More free controls in')+'<span class="reset-clock" role="timer"></span>';
+  desc.innerHTML=(lang==='da'?'Nye gratis tryk om':lang==='de'?'Neue Gratisaktionen in':'More free controls in')+'<span class="reset-clock" role="timer"></span>';
   close.classList.replace('popup-btn-secondary','popup-btn-primary');
-  close.textContent=german?'Verstanden':'Got it';
+  close.textContent=lang==='da'?'Forstået':lang==='de'?'Verstanden':'Got it';
   const midnight=new Date();midnight.setHours(24,0,0,0);
   function tick(){const n=Math.max(0,Math.ceil((midnight-Date.now())/1000));
    if(!n){const u=new URL(location.href);u.searchParams.set('state','open');location.replace(u);return;}
