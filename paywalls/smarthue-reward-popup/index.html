@@ -837,7 +837,8 @@
     }
      .black-gift-scene { position: absolute; left: 50%; top: 0; width: 180px; height: 190px; transform: translate(-50%, -56%) scale(1.18); filter: brightness(1.12); pointer-events: none; }
     .black-gift-scene.is-offline { filter: brightness(1.12) grayscale(1); }
-    .black-gift-scene.is-offline .black-gift-lid { top: 31px; left: 64px; --lift: -8px; --roll: 3deg; }
+    .black-gift-scene.is-offline .black-gift-lid { top: 24px; left: 57px; z-index: 1; }
+    .black-gift-scene.is-offline :is(.black-gift-lid, .black-gift-free, .black-gift-control) { --lift: -8px; --roll: 2deg; --cycle: 1.55s; animation-delay: 0s; }
     @media (prefers-reduced-motion: no-preference) {
       .black-gift-lid { transition: top 250ms ease, left 250ms ease; }
     }
