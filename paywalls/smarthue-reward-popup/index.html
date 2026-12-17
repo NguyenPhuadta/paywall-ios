@@ -836,6 +836,8 @@
       background: radial-gradient(ellipse 48% 96px at 34% 12px, #ff711380, transparent), radial-gradient(ellipse 40% 84px at 67% 15px, #ff5fd275, transparent), #222226;
     }
      .black-gift-scene { position: absolute; left: 50%; top: 0; width: 180px; height: 190px; transform: translate(-50%, -56%) scale(1.18); filter: brightness(1.12); pointer-events: none; }
+    .black-gift-scene.is-offline { filter: brightness(1.12) grayscale(1); }
+    .black-gift-scene.is-offline .gift-piece { animation-play-state: paused; }
     .black-gift-base { width: 108px; left: 36px; bottom: 0; --lift: -3px; --roll: 1deg; --cycle: 1.8s; }
     .black-gift-lid { width: 102px; left: 68px; top: 21px; --lift: -12px; --roll: 5deg; --cycle: 1.45s; }
     .black-gift-free { width: 66px; left: 33px; top: 68px; --lift: -9px; --roll: -3deg; --cycle: 1.35s; }
@@ -1738,6 +1740,7 @@ const rewardButton=document.querySelector('#popup-9 [data-action="watch"]');
 const normal=[rewardTitle.textContent,rewardDesc.innerHTML,rewardButton.innerHTML];
 rewardDesc.setAttribute('aria-live','polite');
 function showOffline(active){
+ document.querySelector('#popup-9 .black-gift-scene').classList.toggle('is-offline',active);
  rewardTitle.textContent=active?'You’re offline':normal[0];
  rewardDesc.innerHTML=active?'Check your connection<br>and try again.':normal[1];
  rewardButton.innerHTML=active?'Try again':normal[2];
