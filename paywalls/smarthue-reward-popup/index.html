@@ -1688,6 +1688,22 @@
     @container reward-screen (min-width: 1000px) and (min-height: 1000px) {
       #popup-9 .card-opt3 { zoom: 1.5; }
     }
+
+    #network-demo { position:absolute; inset:0; z-index:24; background:#000; color:white; overflow:auto; padding:40px 18px 24px; text-align:left; font:17px -apple-system,BlinkMacSystemFont,sans-serif; }
+    #network-demo[hidden] { display:none; }
+    #network-demo section { max-width:520px; margin:auto; }
+    #network-demo button { font:inherit; cursor:pointer; color:#55aaff; border:0; background:none; padding:0; min-height:44px; }
+    #network-demo h2 { font-size:34px; letter-spacing:-1px; margin:12px 0 22px; }
+    #network-demo article { background:#1c1c1e; border-radius:16px; padding:0 16px; }
+    #network-demo [role=switch] { display:flex; align-items:center; width:100%; gap:12px; height:56px; color:white; }
+    #network-demo [role=switch]+button { border-top:1px solid #38383a; }
+    #network-demo svg { padding:4px; width:30px; height:30px; border-radius:7px; background:#007aff; }
+    #network-demo button+button svg { background:#34c759; }
+    #network-demo [role=switch]::after { content:''; margin-left:auto; width:51px; height:31px; border-radius:16px; background:radial-gradient(circle at 16px center,white 13px,transparent 14px) #39393d; }
+    #network-demo [aria-checked=true]::after { background:radial-gradient(circle at 35px center,white 13px,transparent 14px) #34c759; }
+    #network-demo p { color:#aaaab0; margin:12px 16px; font-size:14px; line-height:20px; }
+    @media (prefers-reduced-motion:no-preference) { #network-demo:not([hidden]) { animation:open-settings 260ms ease-out; } }
+    @keyframes open-settings { from { transform:translateX(100%); } }
   </style>
 </head><body>          <div class="phone-frame" id="phone-9">
             <div class="phone-notch" aria-hidden="true"></div>
@@ -1699,6 +1715,15 @@
               </div>
             </div>
 
+            <div id="network-demo" hidden lang="en"><section>
+              <button type="button" id="return-app">‹ SmartHue</button>
+              <h2>Settings</h2>
+              <article>
+                <button type="button" role="switch" aria-checked="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"><path d="M2 8Q12 0 22 8M5 12Q12 6 19 12M8 16Q12 12 16 16M12 20h.1"/></svg>Wi-Fi</button>
+                <button type="button" role="switch" aria-checked="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><path d="M12 11v10M8 7Q4 11 8 15M16 7Q20 11 16 15M5 4Q-1 11 5 18M19 4Q25 11 19 18"/><circle cx="12" cy="11" r="2" fill="white"/></svg>Cellular Data</button>
+              </article>
+              <p>Demo only. Turn on Wi-Fi or cellular data, then return to SmartHue.</p>
+            </section></div>
             <div class="popup-layer popup-opt3" id="popup-9" role="dialog" aria-label="Black ribbon gift dialog">
               <div class="card-opt3 light-card-dialog">
                 <div class="hero-opt3">
@@ -1733,6 +1758,30 @@ const params=new URLSearchParams(location.search);
 const device=params.get('device')||'';
 popup.classList.toggle('duo-partial', device==='951x669' && params.get('posture')==='partial');
 if(device==='compact'||['466x678','951x669'].includes(device)||Math.min(innerWidth,innerHeight)>=700) document.querySelector('.phone-notch').hidden=true;
+const settingsDemo=document.querySelector('#network-demo');
+const rewardPopup=document.querySelector('#popup-9');
+const backToApp=settingsDemo.querySelector('#return-app');
+const switches=settingsDemo.querySelectorAll('[role=switch]');
+for(const toggle of switches) toggle.onclick=()=>toggle.setAttribute('aria-checked',String(toggle.getAttribute('aria-checked')!=='true'));
+function openSettingsDemo(){
+ for(const toggle of switches) toggle.setAttribute('aria-checked','false');
+ rewardPopup.inert=true;
+ rewardPopup.style.visibility='hidden';
+ settingsDemo.hidden=false;
+ backToApp.focus();
+}
+function hideSettingsDemo(){
+ settingsDemo.hidden=true;
+ rewardPopup.inert=false;
+ rewardPopup.style.visibility='';
+}
+backToApp.onclick=()=>{
+ const connected=navigator.onLine && !!settingsDemo.querySelector('[aria-checked=true]');
+ hideSettingsDemo();
+ change(connected?'open':'offline');
+ rewardButton.focus();
+};
+settingsDemo.onkeydown=e=>{if(e.key==='Escape') backToApp.click()};
 const rewardTitle=document.querySelector('#popup-9 .popup-title');
 const rewardDesc=document.querySelector('#popup-9 .popup-desc');
 const rewardButton=document.querySelector('#popup-9 [data-action="watch"]');
@@ -1767,12 +1816,13 @@ function change(state){
 }
 let simulateOffline=params.get('state')==='offline';
 watch.onclick=()=>{
+ if(current==='offline'){openSettingsDemo();return}
  if(simulateOffline||!navigator.onLine){
   simulateOffline=false;
   change('offline');
   return;
  }
- if(current==='offline'){change('open');return}
+
  change('selected');close.focus()
 };
 close.onclick=()=>{clearInterval(timer);change('dismissed')};
