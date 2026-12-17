@@ -1746,8 +1746,8 @@ rewardDesc.setAttribute('aria-live','polite');
 function showOffline(active){
  document.querySelector('#popup-9 .black-gift-scene').classList.toggle('is-offline',active);
  rewardTitle.textContent=active?'You’re offline':normal[0];
- rewardDesc.innerHTML=active?'Check your connection<br>and try again.':normal[1];
- rewardButton.innerHTML=active?'Try again':normal[2];
+ rewardDesc.innerHTML=active?'Reconnect to watch an ad<br>and claim your reward.':normal[1];
+ rewardButton.innerHTML=active?'Check connection':normal[2];
 }
 let timer,current;
 function change(state){
