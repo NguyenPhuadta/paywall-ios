@@ -1744,7 +1744,7 @@ function showOffline(active){
 }
 let timer,current;
 function change(state){
- if(state==='open'&&!navigator.onLine) state='offline';
+
  current=state;
  if(state==='open'||state==='offline') showOffline(state==='offline');
  popup.classList.toggle('is-dismissed',state==='dismissed');
@@ -1761,13 +1761,18 @@ function change(state){
    desc.lastElementChild.textContent=[Math.floor(n/3600),Math.floor(n/60)%60,n%60].map(v=>String(v).padStart(2,'0')).join(':');}
   tick();timer=setInterval(tick,1000);
  }
- parent.postMessage({type:'smarthue-review-state',state},location.origin==='null'?'*':location.origin);
+ parent.postMessage({type:'smarthue-review-state',state:simulateOffline?'offline':state},location.origin==='null'?'*':location.origin);
 }
-window.addEventListener('offline',()=>{if(current==='open') change('offline')});
+let simulateOffline=params.get('state')==='offline';
 watch.onclick=()=>{
- if(current==='offline'||!navigator.onLine){change('open');return}
+ if(simulateOffline||!navigator.onLine){
+  simulateOffline=false;
+  change('offline');
+  return;
+ }
+ if(current==='offline'){change('open');return}
  change('selected');close.focus()
 };
 close.onclick=()=>{clearInterval(timer);change('dismissed')};
-change(params.get('state')||'open');
+change(simulateOffline?'open':params.get('state')||'open');
 </script></body></html>
